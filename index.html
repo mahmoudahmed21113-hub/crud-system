@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Smart Contact Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-brand">
+            <div class="header-logo">📇</div>
+            <div class="header-text">
+                <h1>ContactHub</h1>
+                <p>Smart Contact Manager</p>
+            </div>
+        </div>
+        <button class="btn-add-contact" onclick="openModal()">
+            <i class="fas fa-plus"></i> Add Contact
+        </button>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon total">👥</div>
+                <div class="stat-text">
+                    <p>TOTAL</p>
+                    <p id="totalCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon favorites">⭐</div>
+                <div class="stat-text">
+                    <p>FAVORITES</p>
+                    <p id="favoritesCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon emergency">❤️</div>
+                <div class="stat-text">
+                    <p>EMERGENCY</p>
+                    <p id="emergencyCount">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- All Contacts -->
+            <div class="contacts-section">
+                <div class="section-header">
+                    <h2>All Contacts</h2>
+                    <p>Manage and organize your <span id="contactsText">0</span> contacts</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by Name, Phone or Email..."
+                        onkeyup="searchContacts()">
+                </div>
+
+                <div class="contacts-list" id="contactsList">
+                    <div class="empty-state">
+                        <i class="fas fa-address-book"></i>
+                        <p>No contacts found</p>
+                        <p style="color: #9ca3af; font-size: 0.875rem;">Click "Add Contact" to get started</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Favorites -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">
+                        <div class="sidebar-icon favorites">⭐</div>
+                        <h3>Favorites</h3>
+                    </div>
+                    <p class="sidebar-desc">Quick access to starred contacts</p>
+                    <div class="sidebar-list" id="favoritesList">
+                        <p class="empty-sidebar">No favorites yet</p>
+                    </div>
+                </div>
+
+                <!-- Emergency -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">
+                        <div class="sidebar-icon emergency">❤️</div>
+                        <h3>Emergency</h3>
+                    </div>
+                    <p class="sidebar-desc">Important contacts for urgent calls</p>
+                    <div class="sidebar-list" id="emergencyList">
+                        <p class="empty-sidebar">No emergency contacts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Contact</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name <span class="required">*</span></label>
+                    <input type="text" id="nameInput" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneInput" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="emailInput" placeholder="john@example.com">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="favoriteCheck">
+                    <label for="favoriteCheck">Mark as favorite ⭐</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="emergencyCheck">
+                    <label for="emergencyCheck">Mark as emergency ❤️</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="submitBtn" onclick="saveContact()">Add Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
